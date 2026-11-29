@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Покупатели</title>
+        <link rel="stylesheet" href="{% static 'cloth/css/buyer_list.css' %}">
+    </head>
+    <body>
+        <main class="buyer-list">
+            {% for buyer in buyers %}
+                <article class="buyer-card">
+                    <h2>{{ buyer.name }}</h2>
+
+                    {% if buyer.bank_card %}
+                        <p>Номер карты: {{ buyer.bank_card }}</p>
+                    {% endif %}
+                    <ul>
+                        {% for item in buyer.clothes_with_average %}
+                            <li>
+                                {% if item.productnumber %}
+                                    <p>{{ item.productnumber }}</p>
+                                {% else %}
+                                    <p>Товарный номер не указан</p>
+                                {% endif %}
+
+                                {% if item.avg_mark %}
+                                    <p class="purchase__rating">Средняя оценка: {{ item.avg_mark|floatformat:1 }}</p>
+                                {% else %}
+                                    <p class="purchase__rating-empty">Оценок пока нет</p>
+                                {% endif %}
+
+                                <ul class="purchase__reviews">
+                                    {% for rev in item.reviews.all %}
+                                        {% if rev.comment %}
+                                            <li>{{ rev.comment }}</li>
+                                        {% endif %}
+                                    {% empty %}
+                                        <li>Комментариев пока нет</li>
+                                    {% endfor %}
+                                </ul>
+                            </li>
+                        {% empty %}
+                            <li>Покупок пока нет</li>
+                        {% endfor %}
+                    </ul>
+                </article>
+            {% empty %}
+            {% endfor %}
+        </main>
+    </body>
+</html>

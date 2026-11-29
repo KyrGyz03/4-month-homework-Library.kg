@@ -1,0 +1,78 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: #f3f5f7;
+    color: #20252b;
+    font-family: Arial, sans-serif;
+}
+
+.buyer-list {
+    display: grid;
+    max-width: 80%;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.buyer-card {
+    padding: 22px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0px 0px 20px rgba(97, 97, 97, 0.889);
+}
+
+.buyer-card > h2 {
+    margin: 0 0 5px;
+    font-size: 24px;
+}
+
+.buyer-card > p {
+    margin: 0 0 12px;
+    color: #68727d;
+}
+
+.buyer-card > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.buyer-card > ul > li {
+    padding: 0;
+    border-top: 1px solid #e3e7eb;
+
+}
+
+
+.purchase__rating,
+.purchase__rating-empty{
+    color: #68727d;
+    font-size: 14px;
+}
+
+.purchase__reviews {
+    display: grid;
+    gap: 6px;
+    margin: 5px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.purchase__reviews li {
+    padding: 3px 15px;
+    border-radius: 8px;
+    background: #f3f5f7;
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 16px;
+    }
+
+    .buyer-card {
+        padding: 18px;
+    }
+}

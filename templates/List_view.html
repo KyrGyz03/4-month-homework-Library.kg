@@ -1,0 +1,23 @@
+<h1>Список товаров</h1>
+{% if product_list %}
+    {% for product in product_list %}
+    <a href="/product_list/{{ product.id }}">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" width="280" height="300" >
+        {% else %}
+        <p>Фото не добавлено</p>
+        {% endif %}
+        <h2>{{ product.name }}</h2>
+        <p>
+            {% for category in product.product_type.all %}
+                {{ category.title }}
+            {% empty %}
+                Категория не указана
+            {% endfor %}
+        </p>
+        <p>{{ product.price}}</p>
+        </a>
+    {% endfor %}
+{% else %}
+<h2>Товаров пока нет</h2>
+{% endif %}

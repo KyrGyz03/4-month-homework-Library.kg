@@ -1,0 +1,46 @@
+{% if product_id.image %}
+<img src="{{ product_id.image.url }}" width="300", height="350">
+{% else %}
+<p>Фотография еще не добавлена</p>
+{% endif %}
+<h1>{{ product_id.name }} </h1>
+<p>
+    <strong>Категории: </strong>
+    {% for category in product_id.product_type.all %}
+        {{ category.title }}{% if not forloop.last %}, {% endif %}
+    {% empty %}
+        Категория не указана
+    {% endfor %}
+</p>
+<p><strong>Цена: </strong>{{ product_id.price }}</p>
+<p><strong>Цвет: </strong> {{ product_id.color }}</p>
+<p><strong>Остаток на складе: </strong> {{ product_id.stock }}</p>
+<p><strong>Серийный номер: </strong>
+{% if product_id.serialnumber %}
+    {{ product_id.serialnumber.product_number }}
+{% else %}
+    Не указан
+{% endif %}
+</p>
+<h2>Описание</h2>
+{% if product_id.description %}
+    <p>{{ product_id.description }}</p>
+{% else %}
+    <p>Описание пока не добавлено</p>
+{% endif %}
+
+{% for rev in product_id.reviews.all %}
+    {% if rev.comment_text %}
+        <p>{{ rev.comment_text }}</p>
+        <p>{{ rev.mark }}</p>
+    {% endif %}
+    {% empty %}
+    <p>Комментариев пока нет</p>
+{% endfor %}
+
+    <h2>Видео обзор</h2>
+{% if product_id.video_url %}
+    <a href="{{ product_id.video_url }}">{{ product_id.video_url }}</a>
+{% else %}
+    <p>Пока без видео обзора</p>
+{% endif %}

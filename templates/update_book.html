@@ -1,0 +1,7 @@
+<h1>Изменить {{book_id.title}}</h1>
+<form enctype="multipart/form-data" method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Сохранить</button>
+</form>
+

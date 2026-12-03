@@ -9,26 +9,35 @@
 <body>
     <main class="library">
         <h1 class="library__title">Библиотека</h1>
+        <h2>
+            <a href="/create_book/">Добавить книгу</a>
+        </h2>
 
         <section class="book-list">
             {% if book_list %}
                 {% for book in book_list %}
-                    <a class="book-card" href="/books/{{book.id}}/">
-                        <div class="book-card__cover">
+                    <article class="book-card">
+                        <a class="book-card__cover" href="/books/{{ book.id }}/">
                             {% if book.image_1 %}
-                                <img src="{{ book.image_1.url }}" >
+                                <img src="{{ book.image_1.url }}" alt="{{ book.title }}">
                             {% else %}
                                 <span class="book-card__no-cover">Обложка не добавлена</span>
                             {% endif %}
-                        </div>
+                        </a>
                         <div class="book-card__info">
-                            <h2 class="book-card__title">{{ book.title }}</h2>
+                            <h2 class="book-card__title">
+                                <a class="book-card__title-link" href="/books/{{ book.id }}/">{{ book.title }}</a>
+                            </h2>
                             <p class="book-card__author">{{ book.author }}</p>
+                            <div class="book-card__actions">
+                                <a class="book-card__action book-card__action--edit" href="/books/{{ book.id }}/update/">Изменить</a>
+                                <a class="book-card__action book-card__action--delete" href="/books/{{ book.id }}/delete/">Удалить</a>
+                            </div>
                             <time class="book-card__date" datetime="{{ book.created_at|date:'Y-m-d' }}">
                                 {{ book.created_at|date:"d.m.Y" }}
                             </time>
                         </div>
-                    </a>
+                    </article>
                     {% endfor %}
             {% else %}
                 <p class="book-list__empty">Книг пока нет.</p>

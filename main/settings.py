@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'book',
     'cloth',
     'myShop',
+    'users',
+    'captcha'
 ]
 
 MIDDLEWARE = [

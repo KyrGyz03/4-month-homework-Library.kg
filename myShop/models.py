@@ -23,7 +23,7 @@ class Product(models.Model):
 
 class serialNumber(models.Model):
     product_choice = models.OneToOneField(Product, on_delete=models.CASCADE)
-    product_number = models.IntegerField(max_length=20, verbose_name='Серийный номер товара: ')
+    product_number = models.IntegerField(verbose_name='Серийный номер товара: ')
 
     def __str__(self):
         return f'{self.product_choice} | {self.product_number}'

@@ -22,7 +22,7 @@ class Buyer(models.Model):
         ('Наличная оплата', 'Наличная оплата'),
     )
     method = models.CharField(max_length=50, choices=PAYMENT_METHOD, default='Оплата картой', verbose_name='Выберите способ оплаты: ')
-    bank_card = models.IntegerField(max_length=15, verbose_name='Номер карты: ', blank=True, null= True, 
+    bank_card = models.IntegerField(verbose_name='Номер карты: ', blank=True, null= True, 
                                     help_text='Если наличная оплата - можете не вводить номер карты')
 
     purchase = models.ManyToManyField(Cloth, blank=True, null=True)
@@ -34,7 +34,7 @@ class Buyer(models.Model):
 
 class ProductNumber(models.Model):
     cloth_choice = models.OneToOneField(Cloth, on_delete=models.CASCADE)
-    cloth_number = models.PositiveIntegerField(max_length=40, verbose_name='Товарный код одежды: ')
+    cloth_number = models.PositiveIntegerField(verbose_name='Товарный код одежды: ')
 
     def __str__(self):
         return f'{self.cloth_choice} -- {self.cloth_number}'

@@ -1,0 +1,26 @@
+{% load static %}
+
+<head>
+    <link rel="stylesheet" href=" {% static "css/layouts.css" %}">
+</head>
+<header class="site-header">
+    <div class="site-header__inner">
+        <a class="site-header__brand" href="/books/">Library<span>.kg</span></a>
+
+        <nav class="site-nav">
+            <a class="site-nav__link site-nav__link--active" href="/books/">Книги</a>
+            <a class="site-nav__link" href="#">Магазин</a>
+            <a class="site-nav__link" href="#">Одежда</a>
+        </nav>
+
+        <div class="site-header__actions">
+            {% if user.is_authenticated %}
+                <a class="site-header__account" href="/profile/">Профиль</a>
+            {% else %}
+                <a class="site-header__account" href="/register/">Регистрация</a>
+                <a class="site-header__account" href="/login/">Войти</a>
+            {% endif %}
+            <a class="site-header__admin" href="/admin/">Админ-панель</a>
+        </div>
+    </div>
+</header>

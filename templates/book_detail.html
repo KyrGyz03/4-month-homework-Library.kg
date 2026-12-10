@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'book/css/book_detail.css' %}">
+    <link rel="stylesheet" href="{% static 'css/book_detail.css' %}">
 </head>
 <body>
+    {% include "layouts/header.html" %}
     <main class="book">
         <section class="book-detail">
             <div class="book-detail__main">
@@ -19,7 +20,16 @@
                 </div>
 
                 <div class="book-detail__info">
-                    <h1 class="book-detail__title">{{ book_id.title }} ({{ book_id.created_data_book }})</h1>
+                    <div class="book-detail__heading">
+                        <h1 class="book-detail__title">{{ book_id.title }} ({{ book_id.created_data_book }})</h1>
+                        <span class="book-detail__views">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            {{ book_id.views|default:0 }}
+                        </span>
+                    </div>
                     <p><strong>Автор:</strong> {{ book_id.author }}</p>
                     <p><strong>Количество страниц:</strong> {{ book_id.count_pages }}</p>
                     <p><strong>Жанр:</strong> {{ book_id.genre }}</p>
@@ -43,10 +53,24 @@
                 </section>
             </div>
         </section>
+
+        <nav class="book-navigation">
+            {% if previous_blog %}
+                <a class="book-navigation__link book-navigation__link--previous" href="/books/{{ previous_blog.id }}/">
+                    &larr; Предыдущая книга: {{ previous_blog.title }}
+                </a>
+            {% endif %}
+            {% if next_blog %}
+                <a class="book-navigation__link book-navigation__link--next" href="/books/{{ next_blog.id }}/">
+                    Следующая книга: {{ next_blog.title }} &rarr;
+                </a>
+            {% endif %}
+        </nav>
     </main>
-    <footer class="book-footer">
+    <p class="book-footer">
             {{ book_id.created_at|date:"d.m.Y" }}
-    </footer>
+    </p>
+    {% include "layouts/footer.html" %}
 </body>
 </html>
 

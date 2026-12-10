@@ -1,9 +1,20 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse
-from datetime import datetime
 from django.utils import timezone
 from book.models import Book
 from book.forms import BookForm
+
+from django.core.paginator import Paginator
+from django.db.models import F
+
+
+def search_book(request):
+    query = request.GET.get('q','')
+    if query:
+        book = Book.objects.filter(title__icontains = query)
+    else: 
+        return HttpResponse('Книга не найден')
+    return render (request, 'book_list.html', {'book_list': book})
 
 
 def create_book(request):
@@ -19,12 +30,29 @@ def create_book(request):
 def book_list(request):
     if request.method == 'GET':
         book = Book.objects.all().order_by('-id')
-    return render(request, 'book_list.html', {'book_list': book})
+        paginator_book = Paginator(book, 5)
+        page = request.GET.get('page')
+        page_obj = paginator_book.get_page(page)
+    return render(request, 'book_list.html', {'book_list': page_obj})
 
 def book_detail(request, id):
     if request.method == 'GET':
         book_id = get_object_or_404(Book, id = id)
-    return render(request, 'book_detail.html', {'book_id': book_id})
+
+        views_blog = request.session.get('viewed_blog', [])
+        if id not in views_blog:
+            book_id.views = F('views') + 1
+            book_id.save()
+            book_id.refresh_from_db()
+        views_blog.append(id)
+        request.session['viewed_blog'] = views_blog
+
+        previous_blog = Book.objects.filter(id__gt=book_id.id).order_by('id').first()
+        next_blog = Book.objects.filter(id__lt=book_id.id).order_by('-id').first()
+
+    return render(request, 'book_detail.html', {'book_id': book_id, 
+                                                'previous_blog': previous_blog, 
+                                                'next_blog': next_blog,})
 
 def update_book(request, id):
     book_id = get_object_or_404(Book, id = id)   

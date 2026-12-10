@@ -4,14 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'book/css/book_list.css' %}">
+    <link rel="stylesheet" href="{% static 'css/book_list.css' %}">
 </head>
 <body>
+    {% include "layouts/header.html" %}
     <main class="library">
-        <h1 class="library__title">Библиотека</h1>
-        <h2>
-            <a href="/create_book/">Добавить книгу</a>
-        </h2>
+        <div class="library__toolbar">
+            <h1 class="library__title">Библиотека</h1>
+            <form class="library__search" action="{% url 'search' %}" method="get">
+                <input class="library__search-input"
+                    type="search"
+                    name="q"
+                    value="{{ request.GET.q|default:'' }}"
+                    placeholder="Поиск по названию">
+                <button class="library__search-button" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                        <path d="m15.5 15.5 4.2 4.2"></path>
+                    </svg>
+                </button>
+            </form>
+            <a class="library__add-button" href="/create_book/">
+                <span>+</span>
+                Добавить книгу
+            </a>
+        </div>
 
         <section class="book-list">
             {% if book_list %}
@@ -43,6 +60,21 @@
                 <p class="book-list__empty">Книг пока нет.</p>
             {% endif %}
         </section>
+
+        {% if book_list.has_other_pages %}
+            <nav class="library-pagination">
+                {% if book_list.has_previous %}
+                    <a class="library-pagination__link" href="?page={{ book_list.previous_page_number }}">Назад</a>
+                {% endif %}
+                <span class="library-pagination__current">
+                    Страница {{ book_list.number }} из {{ book_list.paginator.num_pages }}
+                </span>
+                {% if book_list.has_next %}
+                    <a class="library-pagination__link" href="?page={{ book_list.next_page_number }}">Вперёд</a>
+                {% endif %}
+            </nav>
+        {% endif %}
     </main>
+    {% include "layouts/footer.html" %}
 </body>
 </html>

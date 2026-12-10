@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24313e"/><stop offset="1" stop-color="#101722"/></linearGradient><radialGradient id="glow"><stop stop-color="#d88b69" stop-opacity=".32"/><stop offset="1" stop-color="#d88b69" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/><circle cx="300" cy="350" r="300" fill="url(#glow)"/>
+<rect x="28" y="28" width="544" height="844" rx="8" fill="none" stroke="#d88b69" stroke-opacity=".45" stroke-width="2"/>
+<text x="64" y="92" fill="#d88b69" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LIBRARY.KG</text>
+<g><path d="M90 500V315q0-30 30-30h140q30 0 30 30v185m50 0V315q0-30 30-30h140q30 0 30 30v185" fill="#34495a" stroke="#d88b69" stroke-width="5"/><path d="M130 500V330q0-16 16-16h88q16 0 16 16v170m90 0V330q0-16 16-16h88q16 0 16 16v170" fill="#1a2631" stroke="#d88b69" stroke-opacity=".65" stroke-width="3"/><path d="M65 535h470M80 565h440M105 595h390" stroke="#a8b8b8" stroke-opacity=".55" stroke-width="3"/><path d="m300 195 58 58-58 58-58-58Z" fill="#d88b69" fill-opacity=".8"/></g>
+<path d="M64 620h472" stroke="#d88b69" stroke-opacity=".55" stroke-width="2"/>
+<text x="64" y="660" fill="#fff8e9" font-family="Georgia, serif" font-size="48" font-weight="700">Преступление и</text><text x="64" y="718" fill="#fff8e9" font-family="Georgia, serif" font-size="48" font-weight="700">наказание</text>
+<text x="64" y="850" fill="#e7d9bd" font-family="Arial, sans-serif" font-size="24">Фёдор Достоевский</text>
+</svg>

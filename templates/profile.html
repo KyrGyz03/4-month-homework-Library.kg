@@ -1,16 +1,35 @@
-<h1>Мой личный кабинет</h1>
-<h2>Личный кабинет {{ user.username}}</h2>
-<ul>
-    <img src="{{user.photo.url}}" width="300", height="300">
-    <li>{{ user.first_name }}</li>
-    <li>{{ user.last_name }}</li>
-    <li>{{ user.gender }}</li>
-    <li>{{ user.experience }}</li>
-    <li>{{ user.email }}</li>
-    <li>{{ user.phone_number }}</li>
-</ul>
-
-    <form action="/logout/">
-        {% csrf_token %}
-        <button type="submit">Выйти</button>
-    </form>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+</head>
+<body>
+    {% include "layouts/header.html" %}
+    <main class="profile-page">
+        <h1 class="profile-page__title">Личный кабинет</h1>
+        <section class="profile-card">
+            {% if user.photo %}
+                <img class="profile-card__photo" src="{{ user.photo.url }}">
+            {% else %}
+                <div class="profile-card__no-photo">Фото профиля не добавлено</div>
+            {% endif %}
+            <div class="profile-card__content">
+                <h2>{{ user.username }}</h2>
+                <dl class="profile-card__details">
+                    <div><dt>Имя</dt><dd>{{ user.first_name|default:"—" }}</dd></div>
+                    <div><dt>Фамилия</dt><dd>{{ user.last_name|default:"—" }}</dd></div>
+                    <div><dt>Пол</dt><dd>{{ user.gender|default:"—" }}</dd></div>
+                    <div><dt>О себе</dt><dd>{{ user.experience|default:"—" }}</dd></div>
+                    <div><dt>Электронная почта</dt><dd>{{ user.email|default:"—" }}</dd></div>
+                    <div><dt>Телефон</dt><dd>{{ user.phone_number|default:"—" }}</dd></div>
+                </dl>
+                <a class="profile-card__logout" href="/logout/">Выйти</a>
+            </div>
+        </section>
+    </main>
+    {% include "layouts/footer.html" %}
+</body>
+</html>

@@ -1,6 +1,23 @@
-<h1>Авторизация</h1>
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Авторизация</button>
-</form>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+</head>
+<body>
+    {% include "layouts/header.html" %}
+    <main class="form-page form-page--centered">
+        <section class="form-card">
+            <h1 class="form-card__title">Вход</h1>
+            <form class="form-card__form" method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="form-card__submit" type="submit">Войти</button>
+            </form>
+        </section>
+    </main>
+    {% include "layouts/footer.html" %}
+</body>
+</html>

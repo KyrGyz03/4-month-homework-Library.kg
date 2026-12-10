@@ -1,7 +1,23 @@
-<h1>Добавить книгу</h1>
-
-<form action="/create_book/" method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{form.as_p}}
-    <button type="submit">Добавить</button>
-</form>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+</head>
+<body>
+    {% include "layouts/header.html" %}
+    <main class="form-page">
+        <section class="form-card">
+            <h1 class="form-card__title">Добавить книгу</h1>
+            <form class="form-card__form" action="/create_book/" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="form-card__submit" type="submit">Добавить</button>
+            </form>
+        </section>
+    </main>
+    {% include "layouts/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c2948"/><stop offset="1" stop-color="#101722"/></linearGradient><radialGradient id="glow"><stop stop-color="#f1c778" stop-opacity=".32"/><stop offset="1" stop-color="#f1c778" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/><circle cx="300" cy="350" r="300" fill="url(#glow)"/>
+<rect x="28" y="28" width="544" height="844" rx="8" fill="none" stroke="#f1c778" stroke-opacity=".45" stroke-width="2"/>
+<text x="64" y="92" fill="#f1c778" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">LIBRARY.KG</text>
+<g><circle cx="410" cy="235" r="70" fill="#f1c778"/><circle cx="410" cy="235" r="96" fill="none" stroke="#f1c778" stroke-opacity=".38" stroke-width="2"/><path d="M0 440q130-110 280 0t320-5v120H0Z" fill="#bd8d66"/><path d="M0 495q160-95 325 0t275-10v95H0Z" fill="#8e6d75"/><path d="M0 550q155-75 310 0t290 0v70H0Z" fill="#554c70"/><path d="M110 245 135 205l25 40m250 45 18-30 18 30" fill="none" stroke="#fff0c8" stroke-width="5"/></g>
+<path d="M64 620h472" stroke="#f1c778" stroke-opacity=".55" stroke-width="2"/>
+<text x="64" y="660" fill="#fff8e9" font-family="Georgia, serif" font-size="48" font-weight="700">Дюна</text>
+<text x="64" y="850" fill="#e7d9bd" font-family="Arial, sans-serif" font-size="24">Фрэнк Герберт</text>
+</svg>

@@ -23,7 +23,7 @@ def auth_login(request):
         if form_user.is_valid():
             user = form_user.get_user()
             login(request, user)
-            return redirect('/profile/')
+            return redirect('/')
     else:
         form_user = AuthenticationForm()
     return render(request, 'login.html', {'form': form_user})

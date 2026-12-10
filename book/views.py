@@ -22,7 +22,7 @@ def create_book(request):
         form_obj = BookForm(request.POST, request.FILES)
         if form_obj.is_valid():
             form_obj.save()
-            return redirect('/books/')
+            return redirect('/')
     else:
         form_obj = BookForm()
     return render(request, 'create_book.html', {'form': form_obj})
@@ -60,7 +60,7 @@ def update_book(request, id):
         form_obj = BookForm(request.POST, request.FILES, instance=book_id)
         if form_obj.is_valid():
             form_obj.save
-            return redirect('/books/')
+            return redirect('/')
     else:
         form_obj = BookForm(instance=book_id)
     return render(request, 'update_book.html', {'form': form_obj,
@@ -68,7 +68,7 @@ def update_book(request, id):
 def delete_book(request, id):
     book_id = get_object_or_404(Book, id = id)
     book_id.delete()
-    return redirect('/books/')
+    return redirect('/')
 
 def about_me(request):
     if request.method == 'GET':

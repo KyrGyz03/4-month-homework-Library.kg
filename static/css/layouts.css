@@ -60,7 +60,8 @@ main {
     margin-left: auto;
 }
 
-.site-header__admin {
+.site-header__admin,
+.site-header__profile {
     padding: 9px 13px;
     border-radius: 6px;
     background: #315f91;
@@ -70,8 +71,23 @@ main {
     transition: background 160ms ease;
 }
 
-.site-header__admin:hover {
+.site-header__admin:hover,
+.site-header__profile:hover {
     background: #264d77;
+}
+
+.site-header__logout {
+    padding: 9px 13px;
+    border-radius: 6px;
+    background: #c74747;
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 160ms ease;
+}
+
+.site-header__logout:hover {
+    background: #a93636;
 }
 
 .site-footer {
@@ -143,7 +159,9 @@ main {
         gap: 8px;
     }
 
-    .site-header__admin {
+    .site-header__admin,
+    .site-header__profile,
+    .site-header__logout {
         padding: 8px 10px;
         font-size: 12px;
     }

@@ -97,8 +97,7 @@ body {
     list-style: none;
 }
 
-.form-card__submit,
-.profile-card__logout {
+.form-card__submit {
     display: inline-flex;
     min-height: 46px;
     align-items: center;
@@ -117,15 +116,13 @@ body {
     transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-.form-card__submit:hover,
-.profile-card__logout:hover {
+.form-card__submit:hover {
     background: #264d77;
     box-shadow: 0 7px 18px rgb(49 95 145 / 28%);
     transform: translateY(-2px);
 }
 
-.form-card__submit:focus-visible,
-.profile-card__logout:focus-visible {
+.form-card__submit:focus-visible {
     outline: 3px solid rgb(49 95 145 / 28%);
     outline-offset: 3px;
 }
@@ -141,7 +138,7 @@ body {
 .profile-card__no-photo {
     display: grid;
     width: 100%;
-    aspect-ratio: 1;
+    height: 240px;
     place-items: center;
     overflow: hidden;
     border-radius: 8px;
@@ -185,6 +182,7 @@ body {
     .profile-card__photo,
     .profile-card__no-photo {
         width: min(100%, 240px);
+        height: min(240px, calc(100vw - 64px));
         justify-self: center;
     }
 }

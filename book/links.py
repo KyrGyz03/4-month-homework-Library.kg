@@ -2,10 +2,10 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.book_list),
-    path('books/<int:id>/', views.book_detail),
-    path('books/<int:id>/update/', views.update_book),
-    path('books/<int:id>/delete/', views.delete_book),
-    path('create_book/', views.create_book),
-    path('search/', views.search_book, name = 'search'),
+    path('', views.BookList.as_view()),
+    path('books/<int:id>/', views.BookDetail.as_view()),
+    path('books/<int:id>/update/', views.UpdateBook.as_view()),
+    path('books/<int:id>/delete/', views.DeleteBook.as_view()),
+    path('create_book/', views.CreateBook.as_view()),
+    path('search/', views.SearchBook.as_view(), name = 'search'),
 ]

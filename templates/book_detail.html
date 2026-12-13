@@ -55,14 +55,14 @@
         </section>
 
         <nav class="book-navigation">
-            {% if previous_blog %}
-                <a class="book-navigation__link book-navigation__link--previous" href="/books/{{ previous_blog.id }}/">
-                    &larr; Предыдущая книга: {{ previous_blog.title }}
+            {% if previous_page %}
+                <a class="book-navigation__link book-navigation__link--previous" href="/books/{{ previous_page.id }}/">
+                    &larr; Предыдущая книга: {{ previous_page.title }}
                 </a>
             {% endif %}
-            {% if next_blog %}
-                <a class="book-navigation__link book-navigation__link--next" href="/books/{{ next_blog.id }}/">
-                    Следующая книга: {{ next_blog.title }} &rarr;
+            {% if next_page %}
+                <a class="book-navigation__link book-navigation__link--next" href="/books/{{ next_page.id }}/">
+                    Следующая книга: {{ next_page.title }} &rarr;
                 </a>
             {% endif %}
         </nav>

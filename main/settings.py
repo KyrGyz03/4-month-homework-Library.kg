@@ -43,7 +43,8 @@ INSTALLED_APPS = [
     'cloth',
     'myShop',
     'users',
-    'captcha'
+    'captcha',
+    'CineBoard',
 ]
 
 MIDDLEWARE = [

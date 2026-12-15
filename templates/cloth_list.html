@@ -1,0 +1,110 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Одежда и комментарии</title>
+    <link rel="stylesheet" href="{% static 'cloth/cloth_list.css' %}">
+    <style>
+        .comment-form textarea::placeholder {
+            transition: opacity 150ms ease;
+        }
+
+        .comment-form textarea:focus::placeholder {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    {% include "layouts/header.html" %}
+    <main class="cloth-list">
+        {% for item in clothes %}
+            <article class="cloth-card">
+                <h2>{{ item.name }}</h2>
+                {% if item.productnumber %}
+                    <p class="cloth-card__number">{{ item.productnumber }}</p>
+                {% endif %}
+                {% if item.avg_mark %}
+                    <p>Средняя оценка: {{ item.avg_mark|floatformat:1 }}</p>
+                {% else %}
+                    <p>Оценок пока нет</p>
+                {% endif %}
+
+                <h3>Комментарии</h3>
+                <ul class="cloth-card__comments">
+                    {% for rev in item.reviews.all %}
+                        {% if rev.comment %}
+                            <li>{{ rev.comment }} <span>— {{ rev.mark }}</span></li>
+                        {% endif %}
+                    {% empty %}
+                        <li>Комментариев пока нет</li>
+                    {% endfor %}
+                </ul>
+
+                {% if user.is_authenticated %}
+                    <form method="post" class="comment-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="cloth_id" value="{{ item.pk }}">
+                        {{ item.comment_form.non_field_errors }}
+                        <div class="comment-form__fields">
+                            <div class="comment-form__message">
+                                <label class="visually-hidden" for="{{ item.comment_form.comment.id_for_label }}">
+                                    Комментарий
+                                </label>
+                                {{ item.comment_form.comment }}
+                                {{ item.comment_form.comment.errors }}
+                            </div>
+                            <label class="comment-form__rating">
+                                Оценка
+                                {{ item.comment_form.mark }}
+                            </label>
+                            {{ item.comment_form.mark.errors }}
+                            <button type="submit">Добавить</button>
+                        </div>
+                    </form>
+                {% else %}
+                    <p class="comment-form__login">
+                        Чтобы оставить комментарий,
+                        <a href="/login/?next={{ request.path|urlencode }}">войдите</a>
+                        или <a href="/register/">зарегистрируйтесь</a>.
+                    </p>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p>Одежда пока не добавлена.</p>
+        {% endfor %}
+    </main>
+{% include "layouts/footer.html" %}
+<script>
+    const scrollKey = 'cloth-list-scroll:' + window.location.pathname;
+    history.scrollRestoration = 'manual';
+
+    document.querySelectorAll('.comment-form').forEach((form) => {
+        form.addEventListener('submit', () => {
+            sessionStorage.setItem(scrollKey, JSON.stringify({
+                x: window.scrollX,
+                y: window.scrollY,
+            }));
+        });
+    });
+
+    document.querySelectorAll('.comment-form textarea').forEach((textarea) => {
+        const resize = () => {
+            textarea.style.height = 'auto';
+            textarea.style.height = textarea.scrollHeight + 'px';
+        };
+        textarea.addEventListener('input', resize);
+        resize();
+    });
+
+    const savedScroll = sessionStorage.getItem(scrollKey);
+    if (savedScroll) {
+        sessionStorage.removeItem(scrollKey);
+        const position = JSON.parse(savedScroll);
+        requestAnimationFrame(() => window.scrollTo(position.x, position.y));
+    }
+</script>
+</body>
+</html>

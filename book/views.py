@@ -27,7 +27,7 @@ class CreateBook(generic.CreateView):
     success_url = '/'
 
     def form_valid(self, form):
-        return super(CreateBook, self).form_valid(form - form)
+        return super(CreateBook, self).form_valid(form = form)
 
 class BookList(generic.ListView):
     template_name = 'book_list.html'

@@ -14,10 +14,10 @@ urlpatterns = [
     path('product_list/', product_list),
     path('product_list/<int:id>/', product_detail),
 
-
     path('', include('cloth.links')),
     path('', include('users.links')),
 
+    path('', include('CineBoard.links'))
 ]
 
 if settings.DEBUG:
